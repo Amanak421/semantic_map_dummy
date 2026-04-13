@@ -16,15 +16,12 @@ class SemanticDummyNode(Node):
         # 1. Database - Notice Z is adjusted to keep them on the "ground"
         # but the scale.z will make them look like tall pillars/blocks.
         self.location_database = {
-            "car":              {"pos": (15.0, 10.0, 1.0),   "color": ColorRGBA(r=0.0, g=0.0, b=1.0, a=0.5)},
-            "red bin":          {"pos": (5.0, 5.0, 1.0),   "color": ColorRGBA(r=1.0, g=0.0, b=0.0, a=0.5)},
-            "yellow container": {"pos": (-10.0, -10.0, 1.0), "color": ColorRGBA(r=1.0, g=1.0, b=0.0, a=0.5)},
-            "tree":             {"pos": (-5.0, 10.0, 1.0),  "color": ColorRGBA(r=0.0, g=1.0, b=0.0, a=0.5)},
-            "person":           {"pos": (7.5, -7.5, 1.0),  "color": ColorRGBA(r=1.0, g=0.5, b=0.5, a=0.5)},
-            "house":            {"pos": (-7.0, -7.0, 1.0), "color": ColorRGBA(r=0.5, g=0.3, b=0.1, a=0.5)}
+            "bin":              {"pos": (-29.45, -12.25, 5.0),   "color": ColorRGBA(r=0.0, g=0.0, b=1.0, a=0.5)},
+            "barrel":          {"pos": (-8.18, -4.58, 5.0),   "color": ColorRGBA(r=1.0, g=0.0, b=0.0, a=0.5)},
+            "bench": {"pos": (-14.46, -18.34, 1.0), "color": ColorRGBA(r=1.0, g=1.0, b=0.0, a=0.5)},
         }
 
-        self.target_frame = "uav1/stable_origin"
+        self.target_frame = "uav1/world_origin"
 
         # 2. Setup Communication
         self.srv = self.create_service(WhereIsObjectInMap, 'analyze_semantic_map', self.handle_analysis)
